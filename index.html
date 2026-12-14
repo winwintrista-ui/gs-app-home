@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GS App</title>
+<meta name="apple-mobile-web-app-title" content="GS App">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F6EFE3">
+<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F6EFE3;font-family:-apple-system,Roboto,Arial,sans-serif;color:#2B2724}
+img{width:120px;border-radius:24px}p{color:#6E655B;font-size:14px}a{color:#B5523B}</style>
+</head><body>
+<img src="icon-192.png" alt="GS">
+<div id="how" style="display:none;max-width:320px;text-align:center"><h2 style="font-size:20px">GS App</h2>
+<p><b>iPhone：</b>按 Safari 下面的「分享」→「加入主画面」</p><p><b>Android：</b>按 Chrome 右上角「⋮」→「加到主画面」</p>
+<p><a id="go2" href="#">直接打开 App ›</a></p></div>
+<p id="wait">正在打开 GS App… <a id="go" href="#">没反应请点这里</a></p>
+<script>
+var APP='https://script.google.com/macros/s/AKfycbz6MfFmltG0xasfTA96zWmr8mRoYNSp3AW2P-mEdUdu0Q8yQ04sbkXs4y8TzeM7eFIZ/exec';
+document.getElementById('go').href=APP; document.getElementById('go2').href=APP;
+// 从桌面图标打开（iPhone 全屏模式 / Android 带 ?app=1）就直接进 App；在浏览器打开就显示怎么加到桌面
+var fromHome=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches||/[?&]app=1/.test(location.search);
+if(fromHome){setTimeout(function(){location.replace(APP)},300);}
+else{document.getElementById('how').style.display='block';document.getElementById('wait').style.display='none';
+  // 网址先改成 ?app=1，这样「加到主画面」存下来的就是会直接进 App 的网址
+  history.replaceState(null,'','?app=1');}
+</script></body></html>
